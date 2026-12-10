@@ -2,6 +2,19 @@ const http=require('http');
 const fs=require('fs');
 const path=require('path');
 
+
+function escapeHtml(text) {
+    return text.replace(/[&<>]/g, char => {
+        const entities = {
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;'
+        };
+
+        return entities[char];
+    });
+}
+
 const server=http.createServer((req, res) => {
   if (req.method === 'GET' && req.url === '/register') {
       const filePath=path.join(__dirname, 'public', 'register.html');
@@ -98,8 +111,8 @@ const server=http.createServer((req, res) => {
 
           html += `
               <tr>
-                  <td>${username}</td>
-                  <td>${email}</td>
+                  <td>${escapeHtml(username)}</td>
+                  <td>${escapeHtml(email)}</td>
               </tr>
           `;
       });
